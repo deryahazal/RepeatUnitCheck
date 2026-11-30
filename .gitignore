@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Downloaded datasets (third-party licences; fetch them yourself, see README)
+data/
+
+# Large or regenerable row-level outputs
+results/*_rows.csv
+results/*_log.txt
+
+# Derived from Kaggle competition data (redistribution not permitted)
+results/opc_*
+
+# Local drafts of issues for other projects
+issue_drafts/
