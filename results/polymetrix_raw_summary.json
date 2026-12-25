@@ -57,7 +57,7 @@
    ]
   },
   {
-   "polymer_key": "CCCCC(CC)COc1cc2ccc3cc(OC)c(ccc4cc(OC)c(ccc1cc2OC)cc4OCC(CC)CCCC)cc3OCC(CC)CCCC",
+   "polymer_key": "CCCCC(CC)COc1cc2c(OC)cc1C=Cc1cc(OCC(CC)CCCC)c(cc1OC)C=Cc1cc(OCC(CC)CCCC)c(cc1OC)C=C2",
    "records": 2,
    "writings": [
     "*/C=C/c1cc(OCC(CC)CCCC)c(*)cc1OC",
@@ -68,7 +68,7 @@
    ]
   },
   {
-   "polymer_key": "COc1cc2ccc3cc(OCCC(C)CCCC(C)C)c(ccc4cc(OCCC(C)CCCC(C)C)c(ccc1cc2OCCC(C)CCCC(C)C)cc4OC)cc3OC",
+   "polymer_key": "COc1cc2c(OCCC(C)CCCC(C)C)cc1C=Cc1cc(OC)c(cc1OCCC(C)CCCC(C)C)C=Cc1cc(OC)c(cc1OCCC(C)CCCC(C)C)C=C2",
    "records": 2,
    "writings": [
     "*/C=C/c1cc(OCCC(C)CCCC(C)C)c(*)cc1OC",
@@ -127,7 +127,7 @@
      ]
     },
     {
-     "polymer_key": "CCCCC(CC)COc1cc2ccc3cc(OC)c(ccc4cc(OC)c(ccc1cc2OC)cc4OCC(CC)CCCC)cc3OCC(CC)CCCC",
+     "polymer_key": "CCCCC(CC)COc1cc2c(OC)cc1C=Cc1cc(OCC(CC)CCCC)c(cc1OC)C=Cc1cc(OCC(CC)CCCC)c(cc1OC)C=C2",
      "spread": 13.0,
      "inputs": [
       "*/C=C/c1cc(OCC(CC)CCCC)c(*)cc1OC",

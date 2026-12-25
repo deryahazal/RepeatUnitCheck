@@ -12,7 +12,7 @@
   "charged": 1282,
   "same_anchor": 639,
   "stereo": 460,
-  "nonprimitive_x2": 99,
+  "nonprimitive_x2": 100,
   "nonprimitive_x3": 4,
   "nonprimitive_x4": 1
  },
@@ -42,10 +42,10 @@
  },
  "valid_records": 95332,
  "unique_exact": 78373,
- "unique_polymers": 78231,
+ "unique_polymers": 78230,
  "exact_duplicate_records": 16959,
- "hidden_duplicate_groups": 130,
- "hidden_duplicate_records": 418,
+ "hidden_duplicate_groups": 131,
+ "hidden_duplicate_records": 424,
  "hidden_examples": [
   {
    "polymer_key": "CC1=CCCC(C)=CCCC(C)=CCC1",
@@ -180,6 +180,17 @@
    ]
   },
   {
+   "polymer_key": "OCC1OC2OC3C(CO)OC(OC4C(CO)OC(OC1C(O)C2O)C(O)C4O)C(O)C3O",
+   "records": 6,
+   "writings": [
+    "*OC1C(CO)OC(*)C(O)C1O",
+    "[H][C@]1(O[*])[C@]([H])(O)[C@@]([H])(O)[C@H](O[C@@H]2O[C@](CO)([H])[C@@]([*])([H])[C@](O)([H])[C@]2([H])O)[C@@]([H])(CO)O1"
+   ],
+   "splits": [
+    "all"
+   ]
+  },
+  {
    "polymer_key": "C1=CCCCC=CCCCC=CCCC1",
    "records": 4,
    "writings": [
@@ -208,17 +219,6 @@
    "writings": [
     "*/C=C/CCCCCCC*",
     "*CC/C=C/CCCCC*"
-   ],
-   "splits": [
-    "all"
-   ]
-  },
-  {
-   "polymer_key": "CC(C)(C)C1=CCCCCC(C(C)(C)C)=CCCCCC(C(C)(C)C)=CCCCC1",
-   "records": 4,
-   "writings": [
-    "*CC/C=C(/CC*)C(C)(C)C",
-    "*CCCC/C=C(/*)C(C)(C)C"
    ],
    "splits": [
     "all"
@@ -276,12 +276,12 @@
   },
   "density": {
    "labelled_records": 95332,
-   "unique_polymers": 78231,
+   "unique_polymers": 78230,
    "duplicate_polymers_with_label": 13070,
    "median_spread": 0.005455621499999952,
    "max_spread": 0.35277784499999987,
    "label_std": 0.14244202978285894,
-   "dups_via_rewriting_only": 130,
+   "dups_via_rewriting_only": 131,
    "top_spreads": [
     {
      "polymer_key": "O=C1c2cc3c4cc2C(=O)N1c1ccc(c(C(F)(F)F)c1)-c1ccc(cc1C(F)(F)F)N1C(=O)c2cc5c(cc2C1=O)C(C(F)(F)F)(C(F)(F)F)c1cc2c(cc1O5)C(=O)N(C2=O)c1ccc(c(C(F)(F)F)c1)-c1ccc(cc1C(F)(F)F)N1C(=O)c2cc5c(cc2C1=O)C(C(F)(F)F)(C(F)(F)F)c1cc2c(cc1O5)C(=O)N(C2=O)c1ccc(c(C(F)(F)F)c1)-c1ccc(cc1C(F)(F)F)N1C(=O)c2cc(c(cc2C1=O)C4(C(F)(F)F)C(F)(F)F)O3",
@@ -291,28 +291,28 @@
      ]
     },
     {
-     "polymer_key": "Cc1cc2ccc1-n1c(=O)c3cc4c(=O)n(c(=O)c4cc3c1=O)-c1ccc(c(C)c1)-n1c(=O)c3cc4c(=O)n(c(=O)c4cc3c1=O)-c1ccc(c(C)c1)-n1c(=O)c3cc4c(=O)n-2c(=O)c4cc3c1=O",
+     "polymer_key": "Cc1cc2ccc1N1C(=O)c3cc4c(cc3C1=O)C(=O)N(C4=O)c1ccc(c(C)c1)N1C(=O)c3cc4c(cc3C1=O)C(=O)N(C4=O)c1ccc(c(C)c1)N1C(=O)c3cc4c(cc3C1=O)C(=O)N2C4=O",
      "spread": 0.26861728800000007,
      "inputs": [
       "*c1ccc(-n2c(=O)c3cc4c(=O)n(*)c(=O)c4cc3c2=O)c(C)c1"
      ]
     },
     {
-     "polymer_key": "O=c1c2cc3c(=O)n4c(=O)c3cc2c(=O)n1-c1ccc(cc1)-n1c(=O)c2cc3c(=O)n(c(=O)c3cc2c1=O)-c1ccc(cc1)-n1c(=O)c2cc3c(=O)n(c(=O)c3cc2c1=O)-c1ccc-4cc1",
+     "polymer_key": "O=C1c2cc3c4cc2C(=O)N1c1ccc(cc1)N1C(=O)c2cc5c(cc2C1=O)C(=O)N(C5=O)c1ccc(cc1)N1C(=O)c2cc5c(cc2C1=O)C(=O)N(C5=O)c1ccc(cc1)N(C3=O)C4=O",
      "spread": 0.25312562699999996,
      "inputs": [
       "*c1ccc(N2C(=O)c3cc4C(=O)N(*)C(=O)c4cc3C2=O)cc1"
      ]
     },
     {
-     "polymer_key": "O=c1c2cc3c(=O)n4c(=O)c3cc2c(=O)n1-c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)-n1c(=O)c2cc3c(=O)n(c(=O)c3cc2c1=O)-c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)-n1c(=O)c2cc3c(=O)n(c(=O)c3cc2c1=O)-c1ccc(cc1)-c1ccc(cc1)-c1ccc-4cc1",
+     "polymer_key": "O=C1c2cc3c4cc2C(=O)N1c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)N1C(=O)c2cc5c(cc2C1=O)C(=O)N(C5=O)c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)N1C(=O)c2cc5c(cc2C1=O)C(=O)N(C5=O)c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)N(C3=O)C4=O",
      "spread": 0.24159862100000007,
      "inputs": [
       "*c1ccc(-c2ccc(-c3ccc(-n4c(=O)c5cc6c(=O)n(*)c(=O)c6cc5c4=O)cc3)cc2)cc1"
      ]
     },
     {
-     "polymer_key": "S=c1oc2ccc(s2)c2ccc(s2)c(=S)oc2ccc(s2)c2ccc(s2)c(=S)oc2ccc(s2)c2ccc1s2",
+     "polymer_key": "S=C1Oc2ccc(s2)-c2ccc(s2)C(=S)Oc2ccc(s2)-c2ccc(s2)C(=S)Oc2ccc(s2)-c2ccc1s2",
      "spread": 0.214148448,
      "inputs": [
       "*C(S1)=CC=C1C(S2)=CC=C2OC(=S)*"
@@ -322,12 +322,12 @@
   },
   "Cp": {
    "labelled_records": 95309,
-   "unique_polymers": 78227,
+   "unique_polymers": 78226,
    "duplicate_polymers_with_label": 13069,
    "median_spread": 103.570788,
    "max_spread": 3782.406032,
    "label_std": 582.5680182144192,
-   "dups_via_rewriting_only": 130,
+   "dups_via_rewriting_only": 131,
    "top_spreads": [
     {
      "polymer_key": "O=C1c2ccc(cc2)Oc2ccc(cc2)Oc2ccc(cc2)C(=O)c2ccc(cc2)Oc2ccc(cc2)Oc2ccc(cc2)C(=O)c2ccc(cc2)Oc2ccc(cc2)Oc2ccc1cc2",
@@ -393,7 +393,7 @@
      ]
     },
     {
-     "polymer_key": "c1cc2ccc1ccc1ccc(cc1)ccc1ccc(cc1)cc2",
+     "polymer_key": "C1=Cc2ccc(cc2)C=Cc2ccc(cc2)C=Cc2ccc1cc2",
      "spread": 0.11974438300000001,
      "inputs": [
       "*/C=C/c1ccc(/C=C/c2ccc(*)cc2)cc1",

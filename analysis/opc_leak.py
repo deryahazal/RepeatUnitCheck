@@ -4,7 +4,7 @@
 
 The independent check does not use the macrocycle key: the H-capped 4-mer of A must be a
 substructure of the 6-mer of B, and vice versa. Different cuts of the same infinite chain pass;
-different polymers do not.
+different polymers do not. This search is slow for symmetric polymers: allow an hour.
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ rows = pd.read_csv(ROOT / "results" / "opc_rows.csv", keep_default_na=False, low
 ok = rows[(rows.polymer_key != "") & (rows.split != "competition/test")].copy()
 ok["flat"] = ok.exact_key.map(lambda s: Chem.MolToSmiles(Chem.MolFromSmiles(s), isomericSmiles=False))
 LABELS = ["Tg", "FFV", "Tc", "Density", "Rg"]
+ok["Tc"] = ok.Tc.where(ok.Tc != "", ok.TC_mean)  # dataset1 names this column TC_mean
 
 train = ok[ok.split.str.startswith("competition/")]
 test = ok[ok.split.str.startswith("test/")]
@@ -74,6 +75,7 @@ n_test = test.groupby("split").polymer_key.nunique().to_dict()
 res = {
     "test_unique_polymers": n_test,
     "leaked_polymers": int(len(df)),
+    "leaked_with_test_label": int(df[[c for c in df if c in {f"test_{x}" for x in LABELS}]].notna().any(axis=1).sum()),
     "by_split_kind": df.groupby(["test_split", "kind"]).size().to_dict() if len(df) else {},
     "independent_check_rewriting": df.loc[df.kind == "rewriting", "independent_check"].value_counts(dropna=False).to_dict(),
     "test_labels_present": {lab: int(df[f"test_{lab}"].notna().sum()) for lab in LABELS if f"test_{lab}" in df},

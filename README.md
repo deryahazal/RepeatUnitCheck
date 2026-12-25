@@ -10,9 +10,9 @@ was written, and whether the unit was doubled.
 
 | Dataset | Result |
 |---|---|
-| Open Polymer Challenge | No exact train/test overlap, yet **48 of 3,488** test polymers are already in the training files |
-| PolyMetriX Tg | In **114** rows, H-capping the canonical PSMILES gives a different molecule than the raw column |
-| PolyOmics | **254** of 95,335 rows are a polymer that also appears written another way |
+| Open Polymer Challenge | No exact train/test overlap, yet **48 of 3,488** test polymers are already in the training files (20 differ only in stereo notation; 13 of the 48 have a released test label) |
+| PolyMetriX Tg | In **108** of 7,367 rows, the canonical PSMILES is cut at a double or triple bond where the raw column is not, so H-capping it adds hydrogens that do not belong there |
+| PolyOmics | **260** of 95,335 rows are a polymer that also appears written another way (stereo-only differences not counted) |
 
 Details: [docs/audit_report.md](docs/audit_report.md)
 
@@ -34,9 +34,14 @@ On macOS and Linux, use `python3` instead of `py`.
 ## How it works
 
 Three copies of the unit are joined head to tail into a ring. The canonical SMILES of that ring is the
-key: a ring has no start and no direction. Doubled units are reduced first. RDKit only.
+key: a ring has no start and no direction. Doubled units are reduced first. The key needs only RDKit.
 
-Scope: linear units with two attachment points. Stereochemistry is not part of the key.
+Closing a repeat unit into a ring is an established idea: the Ramprasad group's
+[canonicalize_psmiles](https://github.com/Ramprasad-Group/canonicalize_psmiles) uses it to rewrite a PSMILES
+in canonical form. RepeatUnitCheck uses the ring only as a comparison key, for auditing datasets.
+
+Scope: linear units with two attachment points. The key ignores stereochemistry and counter-ions, and keeps
+isotopes. Compare only keys made with the same RDKit version.
 
 ## Reproduce
 
@@ -47,4 +52,8 @@ and run the scripts in `analysis/`.
 
 ## License
 
-BSD-3-Clause
+The code is BSD-3-Clause. Example structures and values in `results/`, `docs/` and `tests/` come from
+[PolyMetriX](https://zenodo.org/records/15783761) (Kunchapu and Jablonka) and
+[PolyOmics](https://huggingface.co/datasets/Kendrick921/PolyOmics) (RadonPy consortium), both
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/), and were reprocessed here. Open Polymer Challenge
+data are not included, apart from a few quoted examples.

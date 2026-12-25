@@ -4,14 +4,8 @@
  "raw_valid": 7367,
  "raw_ok_canon_invalid": 0,
  "canon_ok_raw_invalid": 0,
- "identity_changed": 1,
- "examples_changed": [
-  {
-   "raw": "*c1cccc(-n2nc(-c3ccccc3)c3cc(Oc4ccc5c(-c6ccccc6)nn(*)c(=O)c5c4)ccc3c2=O)c1C#N",
-   "canon": "[*]c1cccc(-n2nc(-c3ccccc3)c3ccc(Oc4ccc5c(=O)n([*])nc(-c6ccccc6)c5c4)cc3c2=O)c1C#N",
-   "Tg": 574.15
-  }
- ],
+ "identity_changed": 0,
+ "examples_changed": [],
  "canon_status_when_raw_ok": {},
  "canon_flag_counts": {
   "charged": 204,

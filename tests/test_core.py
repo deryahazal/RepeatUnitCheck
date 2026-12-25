@@ -2,7 +2,7 @@ import pytest
 from rdkit import Chem
 from rdkit.Chem import rdMolDescriptors
 
-from repeatunitcheck.core import audit_record, build_oligomer, describe_linkage, polymer_key, read_unit
+from repeatunitcheck.core import _join_copies, audit_record, build_oligomer, describe_linkage, polymer_key, read_unit
 
 # --- error catalogue ------------------------------------------------------------------
 @pytest.mark.parametrize("text,graph,profile", [
@@ -78,6 +78,42 @@ def test_multiplicity():
     assert key("*c1ccc(-c2ccc(*)s2)s1") == (key("*c1ccc(*)s1")[0], 2)
 
 
+@pytest.mark.parametrize("single,doubled", [
+    ("*C=C*", "*=CC=CC=*"),
+    ("*C=Cc1ccc(*)cc1", "*=Cc1ccc(C=Cc2ccc(C=*)cc2)cc1"),
+    ("*C#Cc1ccc(*)cc1", "*#Cc1ccc(C#Cc2ccc(C#*)cc2)cc1"),
+])
+def test_multiplicity_with_multiple_bond_cut(single, doubled):
+    assert key(doubled) == (key(single)[0], 2)
+
+
+@pytest.mark.parametrize("plain,explicit", [
+    ("*CC*", "*C([H])([H])C*"),
+    ("*Nc1ccc(*)cc1", "*N([H])c1ccc(*)cc1"),
+    ("*CC(*)c1ccccc1", "*CC([H])(*)c1ccccc1"),
+    ("*C(=N)C*", "*C(=N/[H])/C*"),
+    ("*CC(CC=N)*", "*CC(C/C=N/[H])*"),
+    ("*CC(CC=N)*", "*CC(C/C=N\\[H])*"),
+])
+def test_explicit_hydrogens_do_not_change_the_key(plain, explicit):
+    assert key(plain) == key(explicit)
+
+
+@pytest.mark.parametrize("plain,labelled,rewritten", [
+    ("*CC(*)c1ccccc1", "*CC([2H])(*)c1ccccc1", "*C([2H])(c1ccccc1)C*"),
+    ("*CCO*", "*[13CH2]CO*", "*CO[13CH2]*"),
+    ("*C=CC*", "*/C=C/C([2H])*", "*C([2H])C=C*"),
+])
+def test_isotopologues_stay_distinct(plain, labelled, rewritten):
+    assert key(labelled)[0] == key(rewritten)[0] != key(plain)[0]
+
+
+@pytest.mark.parametrize("bad", ["*CC", "*C1CC*", ""])
+def test_key_of_invalid_unit_raises_clear_error(bad):
+    with pytest.raises(ValueError, match="No polymer key"):
+        key(bad)
+
+
 def test_distinct_polymers_stay_distinct():
     assert key("*c1ccc(*)s1")[0] != key("*c1cc(*)cs1")[0]
     assert key("*CCO*")[0] != key("*CCCO*")[0]
@@ -90,6 +126,25 @@ def test_distinct_polymers_stay_distinct():
 
 def test_p3ht_written_both_ways_is_same():
     assert key("*c1sc(*)cc1CCCCCC")[0] == key("*c1cc(CCCCCC)c(*)s1")[0]
+
+
+def test_reversed_unit_with_fused_heteroaromatics_is_same():
+    # PolyMetriX row whose canonical column reads the chain the other way. The key ring must not
+    # be perceived as aromatic, or the two writings get different keys on some RDKit versions.
+    raw = "*c1cccc(-n2nc(-c3ccccc3)c3cc(Oc4ccc5c(-c6ccccc6)nn(*)c(=O)c5c4)ccc3c2=O)c1C#N"
+    canon = "[*]c1cccc(-n2nc(-c3ccccc3)c3ccc(Oc4ccc5c(=O)n([*])nc(-c6ccccc6)c5c4)cc3c2=O)c1C#N"
+    assert key(raw) == key(canon)
+
+
+@pytest.mark.parametrize("text", ["*c1ccc(*)[nH]1", "*c1cccc(-c2nc3cc(-c4ccc5[nH]c(*)nc5c4)ccc3[nH]2)c1",
+                                  "*/C=C/c1cc(OC)c(*)cc1OC"])
+def test_key_keeps_hydrogens_and_parses(text):
+    u = read_unit(text)
+    k = key(text)[0]
+    ring = Chem.MolFromSmiles(k)
+    assert ring is not None
+    mol, _ = _join_copies(u, 3, cyclic=True)
+    assert rdMolDescriptors.CalcMolFormula(ring) == rdMolDescriptors.CalcMolFormula(mol)
 
 
 # --- linkage description --------------------------------------------------------------------

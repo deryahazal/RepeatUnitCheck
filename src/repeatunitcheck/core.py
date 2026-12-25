@@ -63,6 +63,10 @@ def read_unit(text: str) -> Unit:
     mol = Chem.Mol(raw)
     try:
         Chem.SanitizeMol(mol)
+        if any(a.GetAtomicNum() == 1 for a in mol.GetAtoms()):
+            params = Chem.RemoveHsParameters()  # [H] written as an atom must not change the unit
+            params.removeDefiningBondStereo = True
+            mol = Chem.RemoveHs(mol, params)
     except Exception as exc:  # valence, aromaticity that cannot be kekulized, etc.
         u.graph_status, u.message = "chemistry_error", str(exc).splitlines()[0]
         u.mol = raw
@@ -219,7 +223,20 @@ def _ring_smiles(u: Unit, k: int) -> str:
     mol, _ = _join_copies(u, k, cyclic=True)
     for a in mol.GetAtoms():
         a.ClearProp("src"), a.ClearProp("copy")
-    return Chem.MolToSmiles(mol, isomericSmiles=False)
+    # Perceive aromaticity in 5- and 6-membered rings only. With the default model, some
+    # RDKit versions mark the large key ring itself aromatic, depending on the input atom order.
+    # H counts are fixed first so that e.g. pyrrole N-H survives the re-perception.
+    Chem.Kekulize(mol, clearAromaticFlags=True)
+    for a in mol.GetAtoms():
+        a.SetNumExplicitHs(a.GetTotalNumHs())
+        a.SetNoImplicit(True)
+    Chem.SanitizeMol(mol, Chem.SanitizeFlags.SANITIZE_ALL ^ Chem.SanitizeFlags.SANITIZE_SETAROMATICITY)
+    Chem.SetAromaticity(mol, Chem.AromaticityModel.AROMATICITY_SIMPLE)
+    # stereo is not part of the key, but isotopes are: a deuterated polymer is a different one
+    isotopes = any(a.GetIsotope() for a in mol.GetAtoms())
+    if isotopes:
+        Chem.RemoveStereochemistry(mol)
+    return Chem.MolToSmiles(mol, isomericSmiles=isotopes)
 
 
 # --------------------------------------------------------------------------- unit multiplicity
@@ -235,9 +252,10 @@ def primitive(u: Unit) -> tuple[Unit, int]:
     target = None
     for x, y in zip(path, path[1:]):
         bond = u.mol.GetBondBetweenAtoms(x, y)
-        if bond.IsInRing() or bond.GetBondType() != Chem.BondType.SINGLE:
+        # in a repeated unit, the inner joints have the same bond type as the attachment bonds
+        if bond.IsInRing() or bond.GetBondType() != u.star_bond:
             continue
-        frags = Chem.FragmentOnBonds(u.mol, [bond.GetIdx()], addDummies=True)
+        frags = Chem.FragmentOnBonds(u.mol, [bond.GetIdx()], addDummies=True, bondTypes=[u.star_bond])
         for f in Chem.GetMolFrags(frags, asMols=True, sanitizeFrags=False):
             heavy = sum(1 for a in f.GetAtoms() if a.GetAtomicNum() > 1)
             if heavy == 0 or size % heavy or heavy == size:
@@ -264,6 +282,8 @@ def primitive(u: Unit) -> tuple[Unit, int]:
 
 def polymer_key(u: Unit) -> tuple[str, int]:
     """Key independent of cut position, direction and multiplicity, plus the multiplicity."""
+    if not u.ok:
+        raise ValueError(f"No polymer key for {u.text!r}: {u.message}")
     prim, m = primitive(u)
     return _ring_smiles(prim, RING_KEY_COPIES), m
 
